@@ -1,0 +1,348 @@
+{
+  "check_vs_excel": [
+    {
+      "metric": "IRR",
+      "python": 0.07270152837263477,
+      "excel": 0.07270152837263488
+    },
+    {
+      "metric": "NPV ($)",
+      "python": -18457927.552868873,
+      "excel": -18457927.552868806
+    },
+    {
+      "metric": "Break-even ($/kW)",
+      "python": 6560.932691931169,
+      "excel": 6560.932691931169
+    }
+  ],
+  "tornado_breakeven": {
+    "base": 6560.932691931169,
+    "rows": [
+      {
+        "name": "Target_IRR",
+        "label": "Target IRR (discount rate)",
+        "low_in": 0.06,
+        "high_in": 0.12,
+        "v_low": 7890.305908484292,
+        "v_high": 4803.9676956681,
+        "swing": 3086.338212816192
+      },
+      {
+        "name": "PPA_Price",
+        "label": "PPA price, year 1",
+        "low_in": 80.0,
+        "high_in": 130.0,
+        "v_low": 5526.429159694938,
+        "v_high": 8112.687990285517,
+        "swing": 2586.2588305905792
+      },
+      {
+        "name": "PTC_Rate",
+        "label": "Tax credit (PTC)",
+        "low_in": 0.0,
+        "high_in": 33.0,
+        "v_low": 4717.015057053826,
+        "v_high": 6745.324455418904,
+        "swing": 2028.3093983650779
+      },
+      {
+        "name": "Output_Decline",
+        "label": "Output decline (thermal drawdown)",
+        "low_in": 0.0,
+        "high_in": 0.03,
+        "v_low": 7307.581092955807,
+        "v_high": 5341.978927009914,
+        "swing": 1965.6021659458938
+      },
+      {
+        "name": "Cap_Factor",
+        "label": "Capacity factor",
+        "low_in": 0.75,
+        "high_in": 0.93,
+        "v_low": 5729.39653218886,
+        "v_high": 7600.352891609056,
+        "swing": 1870.9563594201963
+      },
+      {
+        "name": "OM_kW",
+        "label": "Fixed O&M",
+        "low_in": 120.0,
+        "high_in": 250.0,
+        "v_low": 7077.49643327999,
+        "v_high": 5398.664273896321,
+        "swing": 1678.832159383669
+      },
+      {
+        "name": "Merchant_Price",
+        "label": "Post-PPA price",
+        "low_in": 40.0,
+        "high_in": 100.0,
+        "v_low": 5870.610251387762,
+        "v_high": 7251.255132474577,
+        "swing": 1380.644881086815
+      },
+      {
+        "name": "PPA_Esc",
+        "label": "PPA escalator",
+        "low_in": 0.0,
+        "high_in": 0.02,
+        "v_low": 6560.932691931169,
+        "v_high": 7163.913184969622,
+        "swing": 602.9804930384535
+      },
+      {
+        "name": "Inflation",
+        "label": "Inflation",
+        "low_in": 0.02,
+        "high_in": 0.035,
+        "v_low": 6473.770149012707,
+        "v_high": 6763.325660791218,
+        "swing": 289.55551177851066
+      },
+      {
+        "name": "Capex_Share_Ym1",
+        "label": "Capex share in year -1",
+        "low_in": 0.3,
+        "high_in": 0.7,
+        "v_low": 6688.209125015467,
+        "v_high": 6438.409930549515,
+        "swing": 249.7991944659525
+      },
+      {
+        "name": "PPA_Term",
+        "label": "PPA term",
+        "low_in": 10.0,
+        "high_in": 20.0,
+        "v_low": 6496.8035059729245,
+        "v_high": 6519.969833015794,
+        "swing": 23.166327042869852
+      }
+    ]
+  },
+  "tornado_irr": {
+    "base": 0.07270152837263477,
+    "rows": [
+      {
+        "name": "Capex_kW_range",
+        "label": "Installed cost",
+        "low_in": 3000.0,
+        "high_in": 7000.0,
+        "v_low": 0.19991854395108832,
+        "v_high": 0.07270152837263477,
+        "swing": 0.12721701557845355
+      },
+      {
+        "name": "PPA_Price",
+        "label": "PPA price, year 1",
+        "low_in": 80.0,
+        "high_in": 130.0,
+        "v_low": 0.0556499237127025,
+        "v_high": 0.09848065519823013,
+        "swing": 0.04283073148552763
+      },
+      {
+        "name": "Output_Decline",
+        "label": "Output decline (thermal drawdown)",
+        "low_in": 0.0,
+        "high_in": 0.03,
+        "v_low": 0.08462188356666134,
+        "v_high": 0.04564708485562885,
+        "swing": 0.03897479871103249
+      },
+      {
+        "name": "PTC_Rate",
+        "label": "Tax credit (PTC)",
+        "low_in": 0.0,
+        "high_in": 33.0,
+        "v_low": 0.044123112457167823,
+        "v_high": 0.07574748503698558,
+        "swing": 0.03162437257981776
+      },
+      {
+        "name": "Cap_Factor",
+        "label": "Capacity factor",
+        "low_in": 0.75,
+        "high_in": 0.93,
+        "v_low": 0.058110013541829875,
+        "v_high": 0.0896170705449425,
+        "swing": 0.031507057003112626
+      },
+      {
+        "name": "OM_kW",
+        "label": "Fixed O&M",
+        "low_in": 120.0,
+        "high_in": 250.0,
+        "v_low": 0.08123722130573052,
+        "v_high": 0.05006991934534655,
+        "swing": 0.031167301960383975
+      },
+      {
+        "name": "Merchant_Price",
+        "label": "Post-PPA price",
+        "low_in": 40.0,
+        "high_in": 100.0,
+        "v_low": 0.05676282175189551,
+        "v_high": 0.08360389848076777,
+        "swing": 0.02684107672887226
+      },
+      {
+        "name": "PPA_Esc",
+        "label": "PPA escalator",
+        "low_in": 0.0,
+        "high_in": 0.02,
+        "v_low": 0.07270152837263477,
+        "v_high": 0.08264638328076124,
+        "swing": 0.009944854908126466
+      },
+      {
+        "name": "Inflation",
+        "label": "Inflation",
+        "low_in": 0.02,
+        "high_in": 0.035,
+        "v_low": 0.07105188091623493,
+        "v_high": 0.07625650311958376,
+        "swing": 0.00520462220334883
+      },
+      {
+        "name": "Capex_Share_Ym1",
+        "label": "Capex share in year -1",
+        "low_in": 0.3,
+        "high_in": 0.7,
+        "v_low": 0.07470310058426033,
+        "v_high": 0.07084885906640837,
+        "swing": 0.003854241517851964
+      },
+      {
+        "name": "PPA_Term",
+        "label": "PPA term",
+        "low_in": 10.0,
+        "high_in": 20.0,
+        "v_low": 0.071589347732815,
+        "v_high": 0.07195658340145006,
+        "swing": 0.0003672356686350575
+      }
+    ]
+  },
+  "monte_carlo": {
+    "n_draws": 5000,
+    "seed": 5200,
+    "breakeven_kW": {
+      "mean": 6385.734702037437,
+      "p5": 4505.210857564726,
+      "p25": 5704.699810214077,
+      "p50": 6436.59779294102,
+      "p75": 7099.161038210008,
+      "p95": 8068.650556386235
+    },
+    "irr_7000": {
+      "p5": 0.032835618246968346,
+      "p50": 0.07030493628095968,
+      "p95": 0.09649989033860196,
+      "prob_meets_target": 0.2824,
+      "npv_p50_M": -23.740767857374863
+    },
+    "irr_5500": {
+      "p5": 0.057085864364207185,
+      "p50": 0.09968183500155214,
+      "p95": 0.12921995886445667,
+      "prob_meets_target": 0.8054,
+      "npv_p50_M": 39.37416267539428
+    },
+    "irr_3000": {
+      "p5": 0.13406888367060854,
+      "p50": 0.19940201312602135,
+      "p95": 0.24185539605682763,
+      "prob_meets_target": 0.9986,
+      "npv_p50_M": 144.43249202562887
+    },
+    "share_year30_cf_negative": 0.0202,
+    "share_irr_unsolved": 0.0028,
+    "wells_to_breakeven": {
+      "p50": 42.17531020740512,
+      "p50_incl_never": 42.40520299506281,
+      "p80": 93.14523470251852,
+      "share_already_met": 0.2824,
+      "share_never": 0.005600000000000049,
+      "prob_by_50": 0.5806,
+      "prob_by_100": 0.816,
+      "prob_by_200": 0.9108,
+      "prob_by_500": 0.9548
+    },
+    "spearman_vs_breakeven": {
+      "PPA_Price": 0.47227898781915945,
+      "Output_Decline": -0.3807276025571041,
+      "Cap_Factor": 0.3642308440092337,
+      "OM_kW": -0.3177672920066916,
+      "Merchant_Price": 0.255649476721979,
+      "PTC_Rate": 0.2439392410215696,
+      "PPA_Esc": 0.13792355764494227,
+      "Inflation": 0.07575224607008983,
+      "PPA_Term": 0.06642867817714711,
+      "Capex_Share_Ym1": -0.04998133467125338
+    }
+  },
+  "mc_distributions": [
+    [
+      "Capacity factor",
+      "Triangular(Low, Base, High) from Inputs"
+    ],
+    [
+      "Output decline",
+      "Triangular(0%, 1%, 3%)/yr from Inputs"
+    ],
+    [
+      "PPA price, year 1",
+      "Triangular($80, $100, $130)/MWh from Inputs"
+    ],
+    [
+      "PPA escalator",
+      "Triangular(0%, 0%, 2%) from Inputs"
+    ],
+    [
+      "PPA term",
+      "Discrete uniform 10-20 yr"
+    ],
+    [
+      "Post-PPA price",
+      "Triangular($40, $70, $100)/MWh from Inputs"
+    ],
+    [
+      "Inflation",
+      "Triangular(2.0%, 2.5%, 3.5%) from Inputs"
+    ],
+    [
+      "Fixed O&M",
+      "Triangular($120, $160, $250)/kW-yr from Inputs"
+    ],
+    [
+      "Tax credit",
+      "Bernoulli: 90% chance of $30/MWh PTC, else $0 (policy / start-date risk)"
+    ],
+    [
+      "Capex share in year -1",
+      "Triangular(30%, 50%, 70%) from Inputs"
+    ],
+    [
+      "Target IRR",
+      "Held fixed at base (8%); it is the investor hurdle, not an uncertain outcome"
+    ],
+    [
+      "Subsurface learning rate",
+      "Triangular(18%, fitted 34.8%, 40%): ATB pre-drill to slightly above Fervo fit"
+    ],
+    [
+      "Subsurface share of cost",
+      "Triangular(30%, 35%, 60%) from Inputs"
+    ],
+    [
+      "Surface learning rate",
+      "Triangular(0%, 0%, 10%) from Inputs"
+    ],
+    [
+      "Wells behind Phase I cost (N_ref)",
+      "Uniform(20, 40) from Inputs"
+    ]
+  ],
+  "p_credit": 0.9
+}
