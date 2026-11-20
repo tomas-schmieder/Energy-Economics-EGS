@@ -322,10 +322,13 @@ PR1 = PR0 + len(Ns)
 lc.conditional_formatting.add(f"G{PR0+1}:G{PR1}", CellIsRule(operator="equal", formula=["1"], fill=OUTFILL))
 
 lc["L24"] = "Key results"; lc["L24"].font = BOLD; lc["L24"].fill = SUB
-res = [("Cumulative wells needed to hit target IRR",
-        f'=IFERROR(INDEX(A{PR0+1}:A{PR1},MATCH(1,G{PR0+1}:G{PR1},0)),"> "&TEXT(A{PR1},"#,##0"))', NUM),
+# Exact crossover: solve M18*(N/M20)^M15 + M19 = M21 for N (closed form when surface learning = 0).
+# With surface learning on there is no closed form, so fall back to the first table row that meets the target.
+res = [("Cumulative wells needed to hit target IRR (exact)",
+        f'=IF(M21>=M17,M20,IF(M16=0,IF(AND(M15<0,M21>M19),M20*((M21-M19)/M18)^(1/M15),"not reached"),'
+        f'IFERROR(INDEX(A{PR0+1}:A{PR1},MATCH(1,G{PR0+1}:G{PR1},0)),"> "&TEXT(A{PR1},"#,##0"))))', NUM1),
        ("  = approx. cumulative MW",
-        f'=IFERROR(INDEX(B{PR0+1}:B{PR1},MATCH(1,G{PR0+1}:G{PR1},0)),"not reached")', NUM),
+        '=IF(ISNUMBER(M25),M25/Wells_Block*Plant_MW,"not reached")', NUM),
        ("Model $/kW at Cape Google 400 (N_ref + 8 GeoBlocks)", "=$M$18*((N_Ref+8*Wells_Block)/N_Ref)^$M$15+$M$19*((N_Ref+8*Wells_Block)/N_Ref)^$M$16", USD),
        ("  vs Fervo's Cape Google 400 target", "=Capex_CG400", USD),
        ("Floor if only subsurface learns (surface cost)", "=$M$19", USD),
@@ -1226,7 +1229,7 @@ kr = [("Selected installed-cost scenario", "=Capex_kW", "$/kW", USD, "1 = Phase 
       ("Required decline from Phase I $7,000/kW", "=DCF!B" + str(B0 + 9), "%", PCT, ""),
       ("LCOE (pre-tax, no credits)", "=LCOE", "$/MWh", USD2, "Compare: DOE Liftoff 2030 target $60-70/MWh"),
       ("Learning rate used for projection", "=Learning_Curve!M14", "%", PCT, "Choice 1 = fitted to Fervo's 8 wells"),
-      ("Cumulative wells needed to reach break-even cost", "=Learning_Curve!M25", "wells", NUM, "From the cost-trajectory table"),
+      ("Cumulative wells needed to reach break-even cost", "=Learning_Curve!M25", "wells", NUM1, "Solved exactly from the cost curve: N_ref x ((break-even - surface $/kW) / subsurface $/kW)^(1/b_s); table rows on Learning_Curve bracket it"),
       ("  approx. cumulative MW", "=Learning_Curve!M26", "MW", NUM, ""),
       ("Model $/kW at Cape Google 400 vs Fervo's $5,500 target", "=Learning_Curve!M27", "$/kW", USD, "Validation of the learning-curve link"),
       ("Floor $/kW if only drilling learns", "=Learning_Curve!M29", "$/kW", USD, "Above $3,000 -> long-term target needs surface/productivity gains too"),
