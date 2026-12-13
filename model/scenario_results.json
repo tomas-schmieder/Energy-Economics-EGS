@@ -233,7 +233,7 @@
     {
       "key": "lr_neg",
       "name": "Negative learning (-18%)",
-      "description": "U.S. hydrothermal experience (Mueller et al. 2026): costs rise",
+      "description": "Stress case: costs rise with experience, close to the global hydrothermal rate of -20% (Mueller et al. 2026)",
       "econ": {},
       "learn": {
         "lr_sub": -0.18

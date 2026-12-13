@@ -8,7 +8,10 @@ How does an enhanced geothermal system (EGS) project's return, modeled on Fervo 
 
 | Path | What it is |
 |---|---|
-| `ENMGT 5200 - Final Project Proposal.pdf` | Project proposal |
+| `Proposal/` | Project proposal (docx and PDF) |
+| `Interim Report/` | Interim report (docx and PDF) |
+| `Final Report/ENMGT 5200 - Final Report.docx` | Final report (`... - Draft.docx` is the earlier draft) |
+| `Final Report/source/` | Builds the final report: `build_final_report.js` (docx, needs Node with the `docx` package), `make_final_figures.py` (Figures 4 and 6), `equations/` (LaTeX equations) |
 | `model/EGS_Fervo_Model.xlsx` | Main financial model. All math is live Excel formulas: Inputs, Fervo_Data, Learning_Curve, DCF, Sensitivity, Tornado, Monte_Carlo (5,000 draws), MC_Uniforms, and a Charts sheet with all 10 graphs |
 | `model/build_workbook.py` | Generates the workbook from the inputs and sources written in the script |
 | `model/risk_analysis.py` | Independent Python replica of the DCF, tornado and Monte Carlo; stops if it disagrees with the workbook |

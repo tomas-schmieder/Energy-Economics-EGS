@@ -151,7 +151,7 @@ add("Target IRR / discount rate (unlevered, after-tax, nominal)", 0.08, 0.06, 0.
 sec("7. Learning curve link (cost trajectory)")
 add("Subsurface share of installed cost", 0.35, 0.30, 0.60, "%", PCT, "DOE Liftoff (2024): subsurface development ~35% of overall EGS cost. Learning on drilling cost is applied to this share only (assumes completions/stimulation learn at the drilling rate).", "Sub_Share", key=True)
 add("Learning-rate choice (1-5)", 1, None, None, "choice", "0", "1 = fitted to Fervo cost/ft (all 8 wells), 2 = fitted, Cape wells only, 3 = El-Sadi et al. 2024 (35%), 4 = NREL ATB / pre-drill (18%), 5 = custom below.", "LR_Choice", key=True)
-add("Custom learning rate (per doubling of wells)", 0.10, None, None, "%", PCT, "User-defined. Mueller, Steffen & Schmidt (2026) find hydrothermal costs ROSE with deployment in the U.S. (negative learning) - try 0% or negative values.", "LR_Custom")
+add("Custom learning rate (per doubling of wells)", 0.10, None, None, "%", PCT, "User-defined. Mueller, Steffen & Schmidt (2026) estimate a negative global experience rate for hydrothermal (-20%: costs ROSE with deployment; the U.S. rate is +18%) - try 0% or negative values.", "LR_Custom")
 add("Surface-plant learning rate (per doubling)", 0.0, 0.0, 0.10, "%", PCT, "Assumption: base 0% (standardized ORC turbines are mature). Without surface learning, installed cost can never fall below the surface share (see Learning_Curve).", "Surface_LR")
 add("Cumulative wells behind the Phase I $7,000/kW", 30, 20, 40, "wells", NUM, "Assumption: 8 wells in El-Sadi data (to early 2024) + remaining Phase I wells for 3 GeoBlocks at 8-10 wells each.", "N_Ref")
 
@@ -235,7 +235,8 @@ fact("NREL ATB 2025 deep EGS capex range", "$7,400-26,200", "$/kW", "@", "NREL A
 fact("DOE Liftoff 2030 national-average EGS LCOE target", "$60-70", "$/MWh", "@", "DOE Pathways to Commercial Liftoff (2024)")
 fact("DOE Enhanced Geothermal Shot (2035)", 45, "$/MWh", USD, "DOE Liftoff (2024)")
 fact("Drilling learning rate, Fervo (El-Sadi et al. 2024)", 0.35, "%", PCT, "El-Sadi et al. (2024), Stanford Geothermal Workshop - revised from 18% pre-drill assumption")
-fact("Hydrothermal experience rate, U.S. (Mueller et al. 2026)", -0.18, "%", PCT, "Mueller, Steffen & Schmidt (2026), iScience - costs ROSE ~18% per doubling in the U.S. (from proposal)")
+fact("Hydrothermal experience rate, global (Mueller et al. 2026)", -0.20, "%", PCT, "Mueller, Steffen & Schmidt (2026), iScience - negative rate: costs ROSE ~20% per doubling of capacity globally (514 plants)")
+fact("Hydrothermal experience rate, U.S. (Mueller et al. 2026)", 0.18, "%", PCT, "Mueller, Steffen & Schmidt (2026), iScience - positive rate: costs FELL ~18% per doubling in the U.S.; local rates range down to -53% (New Zealand)")
 fd.freeze_panes = "A5"
 
 # ============================================================== Learning_Curve

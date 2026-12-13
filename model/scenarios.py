@@ -103,7 +103,7 @@ SCENARIOS = [
     ("hurdle10", "10% hurdle", "First-of-a-kind risk premium", {"Target_IRR": 0.10}, {}),
     ("hurdle12", "12% hurdle", "High first-of-a-kind risk premium", {"Target_IRR": 0.12}, {}),
     ("lr_atb", "Slow learning (18%)", "NREL ATB pre-drill learning rate instead of Fervo fit", {}, {"lr_sub": 0.18}),
-    ("lr_neg", "Negative learning (-18%)", "U.S. hydrothermal experience (Mueller et al. 2026): costs rise",
+    ("lr_neg", "Negative learning (-18%)", "Stress case: costs rise with experience, close to the global hydrothermal rate of -20% (Mueller et al. 2026)",
      {}, {"lr_sub": -0.18}),
     ("surface10", "Surface learning 10%", "Power-plant cost falls 10% per doubling", {}, {"lr_surf": 0.10}),
     ("mw30", "3.0 design: +30% MW/well", "Longer laterals and hotter rock raise output per well", {},
