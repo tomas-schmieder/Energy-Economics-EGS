@@ -35,7 +35,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKBOOK = os.path.join(HERE, "EGS_Fervo_Model.xlsx")
+# EGS_WORKBOOK lets you point at a recalculated copy (e.g. from LibreOffice) without overwriting the Excel file
+WORKBOOK = os.environ.get("EGS_WORKBOOK", os.path.join(HERE, "EGS_Fervo_Model.xlsx"))
 FIG_DIR = os.path.join(HERE, "figures")
 
 N_DRAWS = 10_000
@@ -45,7 +46,7 @@ YEARS = np.arange(-1, 31)   # year -1 and 0 = construction, 1..30 = operations
 
 # Colors used in every figure (navy = base / actual, red = target / threshold)
 NAVY, RED, GREY, LIGHT = "#1F3864", "#C00000", "#7F7F7F", "#8EA9DB"
-plt.rcParams.update({"font.family": "Arial", "font.size": 10, "axes.spines.top": False,
+plt.rcParams.update({"font.family": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 10, "axes.spines.top": False,
                      "axes.spines.right": False})
 
 

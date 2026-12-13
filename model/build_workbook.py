@@ -126,21 +126,21 @@ add("General inflation (O&M, merchant price, PTC)", 0.025, 0.02, 0.035, "%/yr", 
 
 sec("4. Operating costs")
 add("Fixed O&M (year 1)", 160, 120, 250, "$/kW-yr", USD, f"{P424} p.124: 'operations and maintenance costs of $160 dollars per kilowatt-year with no fuel expense'. Range +/- for first-of-a-kind uncertainty (NREL ATB EGS fixed O&M is in a similar range).", "OM_kW")
-add("Royalty, operating years 1-10", 0.0175, None, None, "% revenue", PCT2, "Federal geothermal lease royalty for electricity: 1.75% of gross proceeds for first 10 years (Energy Policy Act 2005; 43 CFR 3211). VERIFY - Cape Station lease terms not disclosed.", "Royalty_1")
-add("Royalty, operating years 11+", 0.035, None, None, "% revenue", PCT2, "3.5% thereafter (same source). VERIFY.", "Royalty_2")
+add("Royalty, operating years 1-10", 0.0175, None, None, "% revenue", PCT2, "Federal (BLM) geothermal lease royalty on electricity sales: 1.75% of gross proceeds for the first 10 years of production (43 CFR 3211.17(b)(1)(i); 30 U.S.C. 1004). Assumes a federal lease: ~64% of Fervo acreage is BLM (Q3 2026 10-Q); Cape lease terms not disclosed.", "Royalty_1")
+add("Royalty, operating years 11+", 0.035, None, None, "% revenue", PCT2, "3.5% after the first 10 years of production (43 CFR 3211.17(b)(1)(ii)).", "Royalty_2")
 
 sec("5. Tax & incentives")
 add("Federal income tax rate", 0.21, None, None, "%", PCT, "U.S. corporate rate.", "Fed_Tax")
-add("State income tax rate (Utah)", 0.045, None, None, "%", PCT, "Utah corporate rate ~4.5% (Cape Station is in Beaver County, UT). VERIFY current rate.", "State_Tax")
+add("State income tax rate (Utah)", 0.0445, None, None, "%", PCT, "Utah corporate rate 4.45% for tax years beginning 2026 (Utah S.B. 60, 2026 General Session; was 4.5% in 2025). Cape Station is in Beaver County, UT.", "State_Tax")
 add("Combined tax rate", "=Fed_Tax+State_Tax*(1-Fed_Tax)", None, None, "%", PCT, "Formula: state tax deductible federally.", "Tax_Rate", formula=True)
-add('Tax credit type ("PTC" or "ITC")', "PTC", None, None, "choice", "@", f"45Y PTC or 48E ITC (elect one). {P424} p.124 illustrates a '$30 per megawatt hour' geothermal credit (= PTC). Full credit if construction begins by end-2033 (One Big Beautiful Bill Act).", "Credit_Type", key=True)
-add("PTC value, year 1", 30, 0, 33, "$/MWh", USD, f"{P424} p.124 ($30/MWh). Low = no credit (policy risk / post-2035 start). Inflation-indexed in the model.", "PTC_Rate")
+add('Tax credit type ("PTC" or "ITC")', "PTC", None, None, "choice", "@", f"45Y PTC or 48E ITC (elect one). {P424} p.124 illustrates a '$30 per megawatt hour' geothermal credit (= PTC). Under the One Big Beautiful Bill Act ({P424}): full credit if construction begins by end-2033, 75% in 2034, 50% in 2035, none from 2036.", "Credit_Type", key=True)
+add("PTC value, year 1", 30, 0, 33, "$/MWh", USD, f"{P424} p.124 ($30/MWh, 45Y rate with prevailing-wage bonus). Low = no credit (construction start after 2035 or policy change); High = inflation-adjusted rate. Inflation-indexed in the model.", "PTC_Rate")
 add("PTC duration", 10, None, None, "years", NUM, "45Y: 10 years from placed-in-service.", "PTC_Years")
 add("ITC rate (if ITC elected)", 0.30, 0.30, 0.50, "%", PCT, "48E base 30% with prevailing wage; +10% energy community, +10% domestic content possible. Depreciable basis reduced by 50% of ITC.", "ITC_Rate")
 MACRS_START = r
 for i, v in enumerate([0.20, 0.32, 0.192, 0.1152, 0.1152, 0.0576], 1):
     add(f"MACRS depreciation, year {i}", v, None, None, "% of basis", PCT2,
-        "5-year MACRS, half-year convention (geothermal = energy property). VERIFY current-law eligibility; replace with straight-line if needed." if i == 1 else "")
+        "5-year MACRS, half-year convention. After the One Big Beautiful Bill Act (P.L. 119-21, sec. 70509), 45Y/48E qualified facilities remain 5-year property under IRC 168(e)(3)(B); only sec. 48 energy property (wind, solar, storage) lost the designation." if i == 1 else "")
 name("MACRS", f"Inputs!$B${MACRS_START}:$B${r-1}")
 inp.cell(r, 1, "Tax losses & credits assumed fully usable when earned (tax equity or credit transfer, as Fervo plans - 424B4).").font = ITAL
 r += 1
