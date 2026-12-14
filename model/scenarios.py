@@ -190,7 +190,10 @@ def twoway():
 def plot_twoway(Z, path):
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
     ext = [GRID_PPA[0] - 2.5, GRID_PPA[-1] + 2.5, GRID_IRR[0] * 100 - 0.25, GRID_IRR[-1] * 100 + 0.25]
-    im = ax.imshow(Z, origin="lower", aspect="auto", extent=ext, cmap="Blues", vmin=2000, vmax=11000)
+    # drawn as vector cells (not an image) so the grid stays sharp when the figure is enlarged
+    xe = np.linspace(ext[0], ext[1], len(GRID_PPA) + 1)
+    ye = np.linspace(ext[2], ext[3], len(GRID_IRR) + 1)
+    im = ax.pcolormesh(xe, ye, Z, cmap="Blues", vmin=2000, vmax=11000, edgecolors="face", linewidth=0.2)
     cs = ax.contour(GRID_PPA, GRID_IRR * 100, Z, levels=[C_CG400, C_REF], colors=[NAVY, RED], linewidths=1.8)
     ax.clabel(cs, fmt={C_CG400: "$5,500 (Cape Google 400 target)", C_REF: "$7,000 (Phase I)"}, fontsize=8.5)
     ax.plot(RAW["PPA_Price"]["base"], RAW["Target_IRR"]["base"] * 100, "o", color="white", mec="black", ms=8)
@@ -206,7 +209,8 @@ def plot_twoway(Z, path):
     ax.text(0.0, -0.2, "Lines: break-even equals a Fervo cost milestone. Above a line, a GeoBlock built at that cost\n"
             "earns less than the hurdle.", transform=ax.transAxes, fontsize=8, color=GREY, va="top")
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=600)
+    fig.savefig(os.path.splitext(path)[0] + ".svg", dpi=600)  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
 
@@ -259,7 +263,8 @@ def plot_trajectory(mc_runs, path):
              "incl. learning-rate, subsurface-share and N_ref uncertainty; wells mapped to years with Fervo's build plan.",
              fontsize=7.5, color="#595959")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=600)
+    fig.savefig(os.path.splitext(path)[0] + ".svg", dpi=600)  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
 

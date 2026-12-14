@@ -45,7 +45,7 @@ def fig_irr_tornado(path, n_rows=7, target=0.08):
     T = R["tornado_irr"]
     base = T["base"]
     top = sorted(T["rows"], key=lambda r: -r["swing"])[:n_rows][::-1]
-    fig, ax = plt.subplots(figsize=(8.2, 3.7), dpi=220)
+    fig, ax = plt.subplots(figsize=(8.2, 3.7), dpi=600)
     for i, r in enumerate(top):
         for v, x, col in ((r["v_low"], r["low_in"], LIGHT), (r["v_high"], r["high_in"], NAVY)):
             if abs(v - base) < 1e-9:      # the high installed cost is the base case itself
@@ -71,6 +71,7 @@ def fig_irr_tornado(path, n_rows=7, target=0.08):
              "The high installed cost ($7,000/kW) is the base case.", fontsize=7.5, color=NOTE)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
+    fig.savefig(Path(path).with_suffix(".svg"))  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
 
@@ -78,10 +79,10 @@ def fig_mc_breakeven(path):
     S = R["monte_carlo"]
     q = S["breakeven_kW"]
     lo, hi = 2000, 10500
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.9), dpi=200)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.9), dpi=600)
 
     # (a) distribution of the break-even cost
-    ax1.hist(BE, bins=np.arange(lo, hi + 1, 200), color=NAVY, alpha=0.88, edgecolor="white", linewidth=0.4)
+    ax1.hist(BE, bins=np.arange(lo, hi + 1, 200), color="#3A5077", edgecolor="white", linewidth=0.4)
     top = ax1.get_ylim()[1] * 1.22
     ax1.set_ylim(0, top)
     ax1.set_ylabel("Number of draws")
@@ -120,6 +121,7 @@ def fig_mc_breakeven(path):
              fontsize=7.5, color=NOTE)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
+    fig.savefig(Path(path).with_suffix(".svg"))  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
     # the plotted probabilities must agree with the Monte Carlo summary in risk_results.json

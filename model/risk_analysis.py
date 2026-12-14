@@ -308,7 +308,7 @@ def plot_tornado(base, rows, metric, path):
     ax.legend(handles=[Patch(color=LIGHT, label="Input at Low value"), Patch(color=NAVY, label="Input at High value")],
               loc="lower right", frameon=False, fontsize=8)
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=600)
     plt.close(fig)
 
 
@@ -470,7 +470,7 @@ def plot_mc(mc, s):
     ax.set_title(f"Monte Carlo break-even cost ({N_DRAWS:,} draws): median ${b['p50']:,.0f}/kW, "
                  f"90% range ${b['p5']:,.0f}-${b['p95']:,.0f}", loc="left", fontweight="bold")
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "mc_breakeven_hist.png"), dpi=200)
+    fig.savefig(os.path.join(FIG_DIR, "mc_breakeven_hist.png"), dpi=600)
     plt.close(fig)
 
     # (b) IRR distributions at three cost levels
@@ -490,7 +490,7 @@ def plot_mc(mc, s):
     ax.set_title("IRR distribution by installed cost (draws below 0% / above 30% shown in the end bins)",
                  loc="left", fontweight="bold", fontsize=10)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "mc_irr_hist.png"), dpi=200)
+    fig.savefig(os.path.join(FIG_DIR, "mc_irr_hist.png"), dpi=600)
     plt.close(fig)
 
     # (c) probability of reaching break-even vs cumulative wells drilled
@@ -514,7 +514,7 @@ def plot_mc(mc, s):
     ax.set_title(f"How many wells until a new GeoBlock earns {tgt:.0%}? (learning-curve uncertainty included)",
                  loc="left", fontweight="bold")
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG_DIR, "mc_wells_cdf.png"), dpi=200)
+    fig.savefig(os.path.join(FIG_DIR, "mc_wells_cdf.png"), dpi=600)
     plt.close(fig)
 
 

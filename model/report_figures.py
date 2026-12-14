@@ -44,7 +44,7 @@ def powerfit(n, y):
 def fig_learning(path):
     n, proj, days, cft = well_data()
     red = np.array([p.startswith("Red") for p in proj])
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.9), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.9), dpi=600)
     for ax, y, lab, ticks, fmt, title in (
             (axes[0], cft, "Drilling cost per foot (log)", [300, 400, 600, 800, 1000, 1200], "${:,.0f}",
              "(a) Drilling cost per foot vs well number"),
@@ -71,6 +71,7 @@ def fig_learning(path):
              "LR = 1 – 2^b from a log-log least-squares fit.", fontsize=7.5, color="#595959")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
+    fig.savefig(os.path.splitext(path)[0] + ".svg")  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
 
@@ -89,7 +90,7 @@ def fig_risk(path):
     T = R["tornado_breakeven"]
     base = T["base"]
     top = sorted(T["rows"], key=lambda r: -r["swing"])[:7][::-1]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.9), dpi=200, gridspec_kw={"width_ratios": [1, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.9), dpi=600, gridspec_kw={"width_ratios": [1, 1.05]})
     for i, r in enumerate(top):
         lo, hi = r["v_low"], r["v_high"]
         ax1.barh(i, lo - base, left=base, color=LIGHT, height=0.65)
@@ -127,6 +128,7 @@ def fig_risk(path):
              fontsize=7.5, color="#595959")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(path)
+    fig.savefig(os.path.splitext(path)[0] + ".svg")  # vector copy, stays sharp in Word and PDF
     plt.close(fig)
 
 

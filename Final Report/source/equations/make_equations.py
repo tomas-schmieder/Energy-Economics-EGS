@@ -2,13 +2,13 @@
 
 Each equation is compiled on its own with pdflatex (standalone class, 12 pt, Times-compatible
 newtx fonts, so it matches the report's Times New Roman body text), which crops the page tightly
-to the equation. The result is saved as eqN.pdf (vector) and eqN.png (600 dpi).
+to the equation. The result is saved as eqN.pdf and eqN.svg (vector) and eqN.png (1200 dpi).
 
 The equation numbers are not part of the images: the report places each image centred on the
 line and sets the number as ordinary text at the right margin.
 
 Run from this folder:   python make_equations.py
-Needs pdflatex (MiKTeX or TeX Live) and pdftoppm (Poppler).
+Needs pdflatex (MiKTeX or TeX Live) and pdftoppm and pdftocairo (Poppler).
 """
 import pathlib
 import subprocess
@@ -66,9 +66,11 @@ def build(name: str, body: str) -> None:
         cwd=HERE, check=True, stdout=subprocess.DEVNULL,
     )
     subprocess.run(
-        ["pdftoppm", "-r", "600", "-png", "-singlefile", f"{name}.pdf", name],
+        ["pdftoppm", "-r", "1200", "-png", "-singlefile", f"{name}.pdf", name],
         cwd=HERE, check=True,
     )
+    # vector copy for Word, which keeps it sharp at any zoom and in the exported PDF
+    subprocess.run(["pdftocairo", "-svg", f"{name}.pdf", f"{name}.svg"], cwd=HERE, check=True)
     for ext in (".aux", ".log"):
         (HERE / f"{name}{ext}").unlink(missing_ok=True)
     print("built", name)

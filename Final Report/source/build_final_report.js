@@ -106,6 +106,17 @@ function pngSize(file) {
   return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
 }
 
+// A picture is embedded as SVG when a vector copy sits next to the PNG, so it stays sharp at any
+// zoom and in a PDF exported from Word. The PNG is kept as the fallback for other viewers.
+function picture(png, width, height) {
+  const svg = png.replace(/\.png$/i, ".svg");
+  const transformation = { width, height };
+  if (fs.existsSync(svg)) {
+    return new ImageRun({ type: "svg", data: fs.readFileSync(svg), transformation, fallback: { type: "png", data: fs.readFileSync(png) } });
+  }
+  return new ImageRun({ type: "png", data: fs.readFileSync(png), transformation });
+}
+
 function figure(file, widthIn, caption) {
   const f = path.isAbsolute(file) ? file : path.join(FIG, file);
   const { w, h } = pngSize(f);
@@ -113,7 +124,7 @@ function figure(file, widthIn, caption) {
   return [
     new Paragraph({
       alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 200, after: 80 },
-      children: [new ImageRun({ type: "png", data: fs.readFileSync(f), transformation: { width: px, height: Math.round(px * h / w) } })],
+      children: [picture(f, px, Math.round(px * h / w))],
     }),
     new Paragraph({
       alignment: AlignmentType.CENTER, spacing: { after: 240, line: 252 },
@@ -145,7 +156,7 @@ function equation(n) {
       cantSplit: true,
       children: [
         cell([], 0, AlignmentType.LEFT),
-        cell([new ImageRun({ type: "png", data: fs.readFileSync(f), transformation: { width: Math.round(w / 600 * 96), height: Math.round(h / 600 * 96) } })], 1, AlignmentType.CENTER),
+        cell([picture(f, Math.round(w / 1200 * 96), Math.round(h / 1200 * 96))], 1, AlignmentType.CENTER),
         cell([new TextRun({ text: `(${n})`, font: FONT, size: BODY })], 2, AlignmentType.RIGHT),
       ],
     })],
